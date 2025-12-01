@@ -1,0 +1,23 @@
+# https://taskfile.dev
+
+version: "3"
+
+dotenv:
+  - .env
+
+tasks:
+  test:
+    cmds:
+      - forge test {{.CLI_ARGS}}
+    silent: true
+
+  # Forge commands but with all env vairables.
+  forge:
+    cmd: forge {{.CLI_ARGS}}
+
+  # deploy to sepolia
+  deploy-sepolia:
+    env:
+      DEPLOYER_ACC: dev2
+    cmds:
+      - forge script script/DeployFundMe.s.sol:DeployFundMe --rpc-url=$SEPOLIA_RPC --account=$DEPLOYER_ACC --broadcast --verify --etherscan-api-key $ETHERSCAN_API_KEY -vvvv
